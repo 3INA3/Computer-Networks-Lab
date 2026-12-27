@@ -1,0 +1,162 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آزمایشگاه شبکه با Packet Tracer | آکادمی ساجینو 168</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+:root{--bg:#e9eef5;--card:#fff;--ink:#14213d;--blue:#2446d8;--line:#c9d3e3;--mark:#ffe566}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1626;--card:#17213a;--ink:#e8edf7;--blue:#8ea4ff;--line:#2d3b5c;--mark:#6b5b00}}
+*{box-sizing:border-box}body{margin:0;font:16px/2 Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='240'%3E%3Ctext x='170' y='120' transform='rotate(-28 170 120)' text-anchor='middle' font-size='17' font-weight='700' fill='%236b7a99'%3ESina Shojaeian · SAJINO 168%3C/text%3E%3C/svg%3E")}
+main{max-width:920px;margin:auto;padding:14px}header,details.ch,.box,footer{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:16px 0}
+header{border-right:10px solid var(--blue)}h1{margin:4px 0;font-size:clamp(24px,6vw,38px);font-weight:900;line-height:1.6}h2{font-size:21px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}details.ch>summary{font-size:19px;border-bottom:3px solid transparent}details.ch[open]>summary{border-color:var(--blue)}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--blue);border-radius:6px;padding:3px 14px;cursor:pointer}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:var(--blue)}
+.stage{height:370px;overflow:hidden;position:relative;perspective:900px;background:#101a35;border-radius:10px;touch-action:pan-y;direction:ltr;color:#fff}
+.floor{position:absolute;left:50%;top:50%;width:560px;height:360px;margin:-180px 0 0 -280px;transform-style:preserve-3d;transform:scale(var(--s,1)) rotateX(55deg) rotateZ(var(--rz,-20deg));background:#18264b linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/40px 40px}
+.floor svg{position:absolute;inset:0}.floor line{stroke:#8ea4ff;stroke-width:4}
+.dev{position:absolute;width:52px;height:38px;margin:-19px -26px;transform-style:preserve-3d;transition:.3s}
+.dev i{position:absolute;background:var(--c)}.dev .t{inset:0;transform:translateZ(28px);filter:brightness(1.25)}
+.dev .f{left:0;bottom:0;width:52px;height:28px;transform-origin:bottom;transform:rotateX(-90deg)}.dev .b{left:0;top:-28px;width:52px;height:28px;transform-origin:bottom;transform:rotateX(-90deg);top:-28px}
+.dev .l,.dev .r{top:0;width:28px;height:38px;filter:brightness(.7)}.dev .l{left:0;transform-origin:left;transform:rotateY(-90deg)}.dev .r{right:0;transform-origin:right;transform:rotateY(90deg)}
+.dev b{position:absolute;left:-30px;width:112px;text-align:center;font:700 12px/1.4 monospace;transform:translateZ(62px) rotateZ(calc(-1*var(--rz,-20deg))) rotateX(-55deg)}
+.dev.on{transform:translateZ(16px)}.dev.on i{box-shadow:0 0 14px #ffe566}
+.pk{position:absolute;width:20px;height:14px;margin:-7px -10px;background:#ffe566;border:2px solid #b36b00;transform:translateZ(36px)}
+#cap{min-height:128px}#bar{height:5px;background:var(--blue);width:0;transition:width .4s}
+.rack{perspective:700px;direction:ltr;padding:24px 0}.rt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:linear-gradient(#56627a,#2d364a);padding:16px;border-radius:6px;box-shadow:0 14px 0 #1a2030,0 30px 30px #0006;transform:rotateX(18deg);transition:transform .5s;color:#fff}
+.rt button{color:#fff;background:#111827;min-width:62px;min-height:52px}.rt .in{background:#08766b}
+pre{direction:ltr;text-align:left;background:#300a24;color:#fff;border-radius:8px;padding:8px;margin:8px 0;white-space:pre-wrap;line-height:1.8}
+pre span{display:block;cursor:pointer;padding:0 6px}pre span:hover,pre span.sel{background:#fff2;box-shadow:inset 3px 0 #ffe566}
+pre em{display:block;direction:rtl;text-align:right;font:14px/1.9 Vazirmatn,Tahoma;color:#ffe566}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:4px 8px;text-align:right}
+.q{border-top:1px solid var(--line);padding:10px 0}.q button{display:block;width:100%;text-align:right;margin:5px 0;border-color:var(--line)}.q .ok{background:#0a7d4b;color:#fff}.q .no{background:#b3261e;color:#fff}
+footer{direction:ltr;text-align:left;border-top:6px solid var(--blue);overflow-wrap:anywhere}footer a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{.stage,#tour,nav{display:none}}
+</style></head><body><main>
+<header><b>منتشرشده از آکادمی ساجینو 168</b><h1>آزمایشگاه شبکه با Cisco Packet Tracer</h1><p>تألیف: سینا شجاعیان · کد سند: <bdi>SAJINO-NETLAB-2026-002</bdi></p>
+<nav><a href="#tour">تور سه‌بعدی</a><a href="#les">درس‌ها</a><a href="#mc">آزمون تستی</a><a href="#es">تشریحی</a></nav></header>
+
+<section class="box" id="tour"><h2>تور تصویری: سفر یک بسته</h2>
+<div class="stage" id="stage"><div class="floor" id="floor"><svg width="560" height="360"></svg></div></div>
+<div id="bar"></div><div id="cap" aria-live="polite"></div>
+<nav><button id="prev">قبلی</button><button id="play">پخش تور</button><button id="next">بعدی</button><label>چرخش <input id="rot" type="range" min="-60" max="60" value="-20"></label></nav></section>
+
+<div id="les"></div>
+
+<section class="box"><h2>روتر سه‌بعدی: نصب ماژول</h2><p>مثل دستگاه واقعی: اول خاموش کن، بعد ماژول را روی یک جای خالی نصب کن.</p>
+<div class="rack"><div class="rt" id="rt"><button id="pw">POWER ON</button><button>CONSOLE</button><button class="in">Fa0/0</button><button>slot 1</button><button>slot 2</button></div></div><p id="msg" aria-live="polite">دستگاه روشن است.</p></section>
+
+<section class="box" id="mc"><h2>آزمون تستی</h2><p id="score"></p></section>
+<section class="box" id="es"><h2>سؤال‌های تشریحی</h2><p>اول خودت جواب بنویس، بعد باز کن.</p></section>
+
+<footer><h3>Copyright &amp; Ownership</h3><p><b>Copyright © 2026 Sina Shojaeian. All Rights Reserved.</b><br>Document ID: SAJINO-NETLAB-2026-002</p><p>Author: Sina Shojaeian<br>Brand: SAJINO Academy<br>Position: Founder &amp; Academic Director<br>Professional Title: AI Engineer &amp; Technical Instructor</p>
+<p>GitHub: <a href="https://github.com/3INA3">https://github.com/3INA3</a><br>YouTube: <a href="https://youtube.com/@sajino_168">https://youtube.com/@sajino_168</a><br>Instagram: <a href="https://instagram.com/sajino_168">https://instagram.com/sajino_168</a></p>
+<p>Areas of Expertise: Artificial Intelligence (AI), Generative AI, AI Agents &amp; Intelligent Automation, Python &amp; Software Development, Machine Learning, Git &amp; GitHub, Educational Technology</p><p>Developed and maintained by Sina Shojaeian | SAJINO Academy.<br>All Rights Reserved unless otherwise specified in the project's license.</p><p>Cisco and Packet Tracer are trademarks of Cisco Systems, Inc.</p></footer>
+</main><script>
+const $=i=>document.getElementById(i),el=(t,h,p)=>{const e=document.createElement(t);e.innerHTML=h;p&&p.append(e);return e};
+const D={PC0:[60,70,'#4aa3df','.10'],PC1:[60,180,'#4aa3df','.11'],PC2:[60,290,'#4aa3df','.12'],SW1:[180,180,'#14a38b',''],R1:[280,180,'#d9573f','.1.1'],R2:[380,180,'#d9573f','.2.1'],SW2:[450,100,'#14a38b',''],PC3:[500,270,'#4aa3df','2.10']};
+const L=['PC0 SW1','PC1 SW1','PC2 SW1','SW1 R1','R1 R2','R2 SW2','SW2 PC3'];
+const floor=$('floor');L.forEach(l=>{const[a,b]=l.split(' ').map(k=>D[k]);floor.firstChild.innerHTML+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`});
+for(const[k,[x,y,c,ip]]of Object.entries(D)){const d=el('div','<i class="t"></i><i class="f"></i><i class="b"></i><i class="l"></i><i class="r"></i><b>'+k+(ip?'<br>'+ip:'')+'</b>',floor);d.className='dev';d.id=k;d.style.cssText=`left:${x}px;top:${y}px;--c:${c}`}
+// [عنوان، توضیح، دستگاه‌های روشن، مسیر بسته‌ها]
+const T=[
+['۱. نقشهٔ شبکه','دو شبکهٔ محلی داریم. سمت چپ 192.168.1.0/24 و سمت راست 192.168.2.0/24. سوئیچ دستگاه‌های یک شبکه را به هم وصل می‌کند و روتر دو شبکهٔ متفاوت را.','',''],
+['۲. تصمیم فرستنده','PC0 می‌خواهد PC2 را ping کند. با Subnet Mask می‌فهمد مقصد در همان شبکه است، پس مستقیم می‌فرستد. ولی MAC مقصد را نمی‌داند.','PC0 PC2',''],
+['۳. ‏ARP Request','PC0 می‌پرسد «192.168.1.12 مال کیست؟». سوئیچ این Broadcast را به همهٔ پورت‌ها به‌جز پورت ورودی می‌فرستد و MAC فرستنده را در جدولش ثبت می‌کند.','SW1','PC0 SW1|SW1 PC1,SW1 PC2,SW1 R1'],
+['۴. ‏ARP Reply','فقط PC2 جواب می‌دهد و MAC خودش را می‌گوید. این جواب Unicast است و فقط به PC0 می‌رسد.','PC2 PC0','PC2 SW1|SW1 PC0'],
+['۵. ‏ICMP Echo','حالا بستهٔ ping می‌رود و PC2 پاسخ Echo Reply را برمی‌گرداند. اگر برگشت، در PDU List کلمهٔ Successful می‌بینی.','PC0 PC2','PC0 SW1|SW1 PC2|PC2 SW1|SW1 PC0'],
+['۶. مقصد در شبکهٔ دیگر','این بار مقصد PC3 است. چون شبکه‌اش فرق دارد، PC0 بسته را به Default Gateway یعنی 192.168.1.1 می‌دهد.','PC0 R1','PC0 SW1|SW1 R1'],
+['۷. مسیریابی','R1 جدول مسیریابی را می‌خواند و بسته را از لینک سریال به R2 می‌دهد. آدرس IP مبدأ و مقصد ثابت می‌ماند، ولی آدرس لایهٔ ۲ در هر لینک عوض می‌شود.','R1 R2','R1 R2|R2 SW2|SW2 PC3'],
+['۸. برگشت پاسخ','PC3 جواب را از همین مسیر برمی‌گرداند. پس R2 هم باید راه برگشت را بلد باشد؛ نبودن مسیر برگشت خطای رایج امتحان است.','PC3 PC0','PC3 SW2|SW2 R2|R2 R1|R1 SW1|SW1 PC0']];
+let n=0,run=0,auto=0,timer;
+function show(i){n=(i+T.length)%T.length;const[h,t,on,path]=T[n],id=++run;$('cap').innerHTML=`<h2>${h}</h2><p>${t}</p>`;$('bar').style.width=(n+1)/T.length*100+'%';
+document.querySelectorAll('.dev').forEach(d=>d.classList.toggle('on',on.split(' ').includes(d.id)));document.querySelectorAll('.pk').forEach(p=>p.remove());
+if(!path)return;const hops=path.split('|');let k=0;(function hop(){if(id!=run)return;const all=hops[k].split(',').map(s=>{const[a,b]=s.split(' ').map(x=>D[x]),p=el('div','',floor);p.className='pk';return p.animate([{left:a[0]+'px',top:a[1]+'px'},{left:b[0]+'px',top:b[1]+'px'}],{duration:900,fill:'forwards'}).finished.then(()=>p.remove())});Promise.all(all).then(()=>{k=(k+1)%hops.length;setTimeout(hop,150)})})()}
+function stop(){auto=0;clearInterval(timer);$('play').textContent='پخش تور'}
+$('play').onclick=()=>{if(auto)return stop();auto=1;$('play').textContent='توقف';show(n);timer=setInterval(()=>{if(n==T.length-1)stop();else show(n+1)},7000)};
+$('next').onclick=()=>{stop();show(n+1)};$('prev').onclick=()=>{stop();show(n-1)};
+$('rot').oninput=e=>floor.style.setProperty('--rz',e.target.value+'deg');
+const fit=()=>floor.style.setProperty('--s',Math.min(1,$('stage').clientWidth/520));addEventListener('resize',fit);fit();show(0);
+
+const les=(t,h)=>el('details','<summary>'+t+'</summary>'+h,$('les')).className='ch';
+const tb=r=>'<table>'+r.split(';').map(x=>'<tr><td>'+x.split('|').join('</td><td>')+'</td></tr>').join('')+'</table>';
+const cli=s=>'<p>روی هر خط بزن تا معنی‌اش باز شود.</p><pre>'+s.trim().split('\n').map(l=>{const[c,w]=l.split('~');return`<span tabindex="0" data-w="${w}">${c}</span>`}).join('')+'</pre>';
+les('۱. Packet Tracer و محیط آن','<p>شبیه‌ساز (Simulator) شبکه است: توپولوژی می‌سازی، تنظیم و عیب‌یابی می‌کنی. همهٔ دستورهای IOS را ندارد. شبیه‌ساز رفتار دستگاه را تقلید می‌کند، ولی Emulator مثل GNS3 سیستم‌عامل واقعی دستگاه را اجرا می‌کند.</p>'+tb('پایین چپ|دسته و مدل دستگاه‌ها؛ با Drag & Drop روی صفحه بیاور;Select|انتخاب و جابه‌جایی;Place Note|نوشتن IP و نام پورت;Delete|حذف دستگاه یا کابل;Inspect|دیدن جدول‌های ARP، MAC و مسیریابی;Draw و Resize|کشیدن محدودهٔ شبکه و تغییر اندازه;Add Simple PDU|ارسال آزمایشی ping;Realtime / Simulation|اجرای عادی یا مرحله‌به‌مرحله'));
+les('۲. دستگاه‌ها',tb('دستگاه|لایه|کار;Hub|۱|هر چه بگیرد به همهٔ پورت‌ها می‌دهد؛ یک Collision Domain;Switch|۲|با جدول MAC فقط به پورت مقصد می‌فرستد؛ هر پورت یک Collision Domain;Router|۳|بین شبکه‌ها بر اساس IP مسیر می‌دهد و Broadcast را عبور نمی‌دهد;Access Point|۲|اتصال بی‌سیم;End Device|—|PC، Laptop، Server، Printer، IP Phone')+'<p>برگه‌های دستگاه: <b>Physical</b> سخت‌افزار و ماژول، <b>Config</b> تنظیم گرافیکی، <b>CLI</b> خط فرمان روتر و سوئیچ، <b>Desktop</b> ابزارهای کامپیوتر.</p>');
+les('۳. کابل‌ها',tb('کابل|کاربرد;Copper Straight-Through|دو دستگاه ناهم‌نوع: PC به Switch، Switch به Router;Copper Cross-Over|هم‌نوع: PC به PC، Switch به Switch، Router به Router، و PC به Router;Console (Rollover)|از پورت RS232 کامپیوتر به Console روتر برای تنظیم;Serial DCE/DTE|روتر به روتر در WAN؛ سمت DCE باید clock rate داشته باشد;Fiber|مسافت زیاد و بدون نویز الکتریکی;Coaxial و Phone|مودم کابلی و خط تلفن (DSL)')+'<p>چراغ سبز: لینک برقرار. نارنجی: سوئیچ هنوز پورت را بررسی می‌کند (STP). قرمز: پورت خاموش یا کابل اشتباه.</p>');
+les('۴. آدرس‌دهی IP','<p>IPv4 چهار عدد ۰ تا ۲۵۵ است. <b>Subnet Mask</b> مشخص می‌کند کدام بخش شبکه و کدام میزبان است. در 192.168.1.10/24 شبکه 192.168.1.0، Broadcast عدد 192.168.1.255 و میزبان‌های مجاز ۱ تا ۲۵۴ هستند.</p><p>تعداد میزبان = ۲ به توان بیت‌های میزبان، منهای ۲. پس /30 دو میزبان دارد و برای لینک دو روتر مناسب است.</p>'+tb('تنظیم PC|Desktop ← IP Configuration;Static / DHCP|دستی / خودکار;Default Gateway|IP پورت روتر در همان شبکه;DNS Server|تبدیل نام به IP'));
+les('۵. اولین شبکه و آزمایش','<ol><li>یک سوئیچ 2960 و سه PC بیاور و با Straight وصل کن.</li><li>به PCها 192.168.1.10 تا 12 با Mask عدد 255.255.255.0 بده.</li><li>در Command Prompt دستور ping بزن، یا با PDU اول مبدأ و بعد مقصد را کلیک کن.</li><li>در Simulation دکمهٔ Play را بزن و حرکت ARP و ICMP را ببین. با Edit Filters فقط همین دو را نگه دار.</li></ol>'+cli(`
+ipconfig /all~IP، Mask، Gateway و MAC کامپیوتر را نشان می‌دهد.
+ping 192.168.1.12~چهار بستهٔ ICMP می‌فرستد؛ Reply یعنی ارتباط برقرار است. اولین بسته ممکن است به‌خاطر ARP از دست برود.
+tracert 192.168.2.10~روترهای مسیر را یکی‌یکی نشان می‌دهد.
+arp -a~جدول IP به MAC را نشان می‌دهد.`));
+les('۶. تنظیم روتر R1','<p>پورت‌های روتر در ابتدا خاموش‌اند. برای لینک سریال ماژول سریال لازم است؛ نام پورت‌ها را با مدل خودت تطبیق بده.</p>'+cli(`
+enable~از حالت کاربر &gt; به حالت مدیریتی # می‌روی.
+configure terminal~وارد حالت تنظیم سراسری (config) می‌شوی.
+hostname R1~نام دستگاه را R1 می‌کند.
+interface fastEthernet 0/0~وارد تنظیم پورت سمت شبکهٔ محلی می‌شوی.
+ip address 192.168.1.1 255.255.255.0~به پورت IP می‌دهد؛ همین Gateway کامپیوترهاست.
+no shutdown~پورت را روشن می‌کند. فراموش‌شدنش رایج‌ترین خطاست.
+exit~یک مرحله عقب می‌روی.
+interface serial 0/0/0~پورت سریال به سمت R2.
+ip address 10.0.0.1 255.255.255.252~آدرس لینک دو روتر (/30).
+clock rate 64000~فقط در سمت DCE؛ سرعت همگام‌سازی خط.
+no shutdown~پورت سریال را روشن می‌کند.
+exit~برمی‌گردی به تنظیم سراسری.
+ip route 192.168.2.0 255.255.255.0 10.0.0.2~مسیر ثابت: برای شبکهٔ 2 بسته را به 10.0.0.2 بده.
+end~مستقیم به حالت # برمی‌گردی.
+show ip interface brief~وضعیت و IP همهٔ پورت‌ها؛ باید up/up باشد.
+show ip route~جدول مسیریابی؛ C متصل و S ثابت است.
+copy running-config startup-config~تنظیمات را ذخیره می‌کند تا با خاموشی پاک نشود.`)+'<p>در R2: پورت LAN عدد 192.168.2.1، سریال 10.0.0.2/30 و مسیر:</p>'+cli(`
+ip route 192.168.1.0 255.255.255.0 10.0.0.1~راه برگشت به شبکهٔ 1.`));
+les('۷. کنسول، Terminal و عیب‌یابی','<p>کابل Console را از RS232 کامپیوتر به Console روتر بزن و در Desktop ← Terminal این مقادیر را نگه دار: 9600 بیت بر ثانیه، ۸ بیت داده، بدون Parity، یک Stop bit، بدون Flow Control. این راه به IP نیاز ندارد.</p><p>ترتیب عیب‌یابی: چراغ‌ها و کابل ← IP و Mask ← Gateway ← روشن بودن پورت ← مسیر رفت و برگشت.</p>');
+document.addEventListener('click',e=>{const s=e.target.closest('pre span');if(!s)return;const o=s.nextElementSibling;if(o?.tagName=='EM'){o.remove();s.classList.remove('sel')}else{s.insertAdjacentHTML('afterend','<em>'+s.dataset.w+'</em>');s.classList.add('sel')}});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('pre span'))e.target.click()});
+let on=1;$('pw').onclick=()=>{on=!on;$('pw').textContent=on?'POWER ON':'POWER OFF';$('msg').textContent=on?'دستگاه روشن است.':'خاموش شد؛ حالا می‌توانی ماژول نصب کنی.'};
+[...$('rt').children].slice(3).forEach(b=>b.onclick=()=>{if(on)return $('msg').textContent='اول دستگاه را خاموش کن!';b.textContent='Serial';b.className='in';$('msg').textContent='ماژول نصب شد. دستگاه را روشن کن.'});
+
+// سؤال|پاسخ درست|سه گزینهٔ غلط
+const M=`Packet Tracer چه نوع نرم‌افزاری است؟|شبیه‌ساز|مقلد سیستم‌عامل|آنتی‌ویروس|سیستم‌عامل
+کدام سیستم‌عامل واقعی دستگاه را اجرا می‌کند؟|GNS3|Packet Tracer|Paint|CMD
+اتصال PC به Switch با کدام کابل است؟|Straight|Cross|Console|Serial
+اتصال دو PC به هم؟|Cross|Straight|Console|Coaxial
+اتصال PC به پورت Ethernet روتر؟|Cross|Straight|Rollover|Phone
+Switch به Router؟|Straight|Cross|Serial|Console
+کابل تنظیم اولیهٔ روتر؟|Console|Cross|Straight|Fiber
+Switch در کدام لایه کار می‌کند؟|۲|۱|۳|۷
+Router در کدام لایه کار می‌کند؟|۳|۱|۲|۴
+کدام دستگاه داده را به همهٔ پورت‌ها تکرار می‌کند؟|Hub|Router|Server|PC
+سوئیچ با کدام آدرس تصمیم می‌گیرد؟|MAC|IP|Port TCP|DNS
+کدام دستگاه Broadcast Domain را جدا می‌کند؟|Router|Hub|Switch معمولی|Repeater
+ARP چه می‌کند؟|از IP به MAC می‌رسد|از نام به IP می‌رسد|IP می‌دهد|مسیر می‌سازد
+ping از کدام پروتکل استفاده می‌کند؟|ICMP|FTP|SMTP|HTTP
+تخصیص خودکار IP با؟|DHCP|DNS|ARP|ICMP
+تبدیل نام دامنه به IP؟|DNS|DHCP|ARP|NAT
+Mask معادل /24؟|255.255.255.0|255.255.0.0|255.0.0.0|255.255.255.252
+تعداد میزبان قابل استفاده در /24؟|254|256|255|128
+تعداد میزبان در /30؟|2|4|6|1
+آدرس شبکهٔ 192.168.1.10/24؟|192.168.1.0|192.168.1.1|192.168.1.255|192.168.0.0
+Default Gateway یک PC چیست؟|IP روتر در همان شبکه|IP خود PC|MAC سوئیچ|آدرس Broadcast
+دستور ورود به حالت #؟|enable|configure terminal|exit|show
+دستور روشن کردن پورت روتر؟|no shutdown|power on|enable port|start
+clock rate کجا تنظیم می‌شود؟|سمت DCE سریال|سمت DTE|روی PC|روی Hub
+ذخیرهٔ تنظیمات؟|copy running-config startup-config|save all|copy startup-config running-config|reload
+دیدن جدول مسیریابی؟|show ip route|show mac-address-table|ipconfig|arp -a
+تنظیم پیش‌فرض سرعت Terminal؟|9600|115|64000|100
+پیش از نصب ماژول باید؟|دستگاه خاموش شود|IP داده شود|کابل وصل شود|ping شود
+نصب دستگاه روی صفحه با؟|Drag & Drop|فقط دستور CLI|ایمیل|DHCP
+ارسال سریع بستهٔ آزمایشی با؟|Add Simple PDU|Inspect|Place Note|Delete`;
+let ok=0,done=0;const fa=x=>x.toLocaleString('fa');
+M.split('\n').forEach((r,i)=>{const[q,a,...w]=r.split('|'),box=el('div','<b>'+fa(i+1)+'. '+q+'</b>',$('mc'));box.className='q';
+[a,...w].sort(()=>Math.random()-.5).forEach(o=>{const b=el('button','<bdi>'+o+'</bdi>',box);b.onclick=()=>{if(box.done)return;box.done=1;done++;if(o==a)ok++;else b.className='no';[...box.querySelectorAll('button')].find(x=>x.textContent==a).className='ok';$('score').textContent=`امتیاز: ${fa(ok)} از ${fa(done)}`}})});
+`تفاوت Simulator و Emulator چیست؟|Simulator رفتار دستگاه را تقلید می‌کند و دستورها محدودند (Packet Tracer). Emulator سیستم‌عامل واقعی را اجرا می‌کند (GNS3).
+Hub، Switch و Router را مقایسه کنید.|Hub لایهٔ ۱ و تکرارکننده؛ Switch لایهٔ ۲ با جدول MAC؛ Router لایهٔ ۳ با IP و جداکنندهٔ Broadcast.
+کابل Straight و Cross چه فرقی دارند؟|در Straight ترتیب دو سر یکسان است (ناهم‌نوع‌ها). در Cross زوج ارسال و دریافت جابه‌جا شده (هم‌نوع‌ها).
+مراحل ping بین دو PC در یک شبکه را شرح دهید.|بررسی هم‌شبکه بودن، ARP Request همگانی، ARP Reply تک‌مقصدی، سپس ICMP Echo و Echo Reply.
+سوئیچ جدول MAC را چگونه می‌سازد؟|MAC مبدأ هر فریم را با شمارهٔ پورت ثبت می‌کند. اگر مقصد ناشناخته باشد، فریم را به همهٔ پورت‌های دیگر می‌فرستد.
+مراحل تنظیم IP پورت روتر را بنویسید.|enable، configure terminal، interface، ip address، no shutdown و سپس ذخیره.
+چرا Default Gateway لازم است؟|برای رساندن بسته به شبکهٔ دیگر؛ بدون آن فقط شبکهٔ خودی در دسترس است.
+مسیر ثابت (Static Route) چیست؟|مسیری که دستی وارد می‌شود: ip route شبکهٔ‌مقصد mask گام‌بعدی. برای برگشت هم لازم است.
+Realtime و Simulation چه تفاوتی دارند؟|Realtime فوری اجرا می‌کند؛ Simulation حرکت هر بسته و پروتکل آن را مرحله‌به‌مرحله در Event List نشان می‌دهد.
+ping ناموفق است؛ چه چیزهایی را بررسی می‌کنید؟|کابل و چراغ، IP و Mask، Gateway، روشن بودن پورت، جدول مسیریابی در رفت و برگشت.
+برای 192.168.5.77/24 آدرس شبکه، Broadcast و بازهٔ میزبان را بنویسید.|شبکه 192.168.5.0، ‏Broadcast عدد 192.168.5.255، میزبان‌ها 192.168.5.1 تا 254.
+برگه‌های Physical، Config، CLI و Desktop چه کاری دارند؟|سخت‌افزار و ماژول؛ تنظیم گرافیکی؛ خط فرمان IOS؛ ابزارهای کامپیوتر.`.split('\n').forEach((r,i)=>{const[q,a]=r.split('|');el('details','<summary>'+fa(i+1)+'. '+q+'</summary><p>'+a+'</p>',$('es')).className='q'});
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{if(a.hash=='#les')$('les').firstChild.open=true});
+</script></body></html>
